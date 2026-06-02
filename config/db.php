@@ -1,15 +1,16 @@
 <?php
-$host = "localhost";
+$host = "mysql.railway.internal";
 $user = "root";
-$pass = "";
-$database = "cashel"; 
+$pass = "KdhcpSxFKBLMfsAdOMKgntuzdMKVZqSk";
+$db   = "railway";
+$port = 3306;
 
-$koneksi_utama = mysqli_connect($host, $user, $pass, $database);
+$conn = new mysqli($host, $user, $pass, $db, $port);
 
-if (!$koneksi_utama) {
-    die("Koneksi gagal: " . mysqli_connect_error());
+if ($conn->connect_error) {
+    die(json_encode([
+        "status" => "error",
+        "message" => "Koneksi gagal: " . $conn->connect_error
+    ]));
 }
-
-$conn = $koneksi_utama; // Untuk fitur Produk
-$db   = $koneksi_utama; // Untuk fitur Registrasi
 ?>
